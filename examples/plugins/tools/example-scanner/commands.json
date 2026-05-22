@@ -1,0 +1,11 @@
+{
+  "read_only": [
+    "scanner --help",
+    "scanner --version",
+    "scanner --list-targets"
+  ],
+  "confirm_required": [
+    "scanner --active-scan",
+    "scanner --write-report"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt_patterns": [
+    "^[A-Za-z0-9_.-]+[>#] ?$"
+  ],
+  "os_hints": [
+    "router",
+    "switch",
+    "network appliance"
+  ],
+  "protocols": ["ssh", "telnet"]
+}

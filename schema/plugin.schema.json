@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atl-terminal.github.io/plugin.schema.json",
+  "title": "ATL Terminal Plugin Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "api_version", "version"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": ["device", "tool", "tui", "code"]
+    },
+    "api_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9_.-]+)?$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.(?:bmp|png|jpg|jpeg|gif|txt)$"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "device_rules": { "type": "string" },
+        "commands": { "type": "string" },
+        "prompts": { "type": "string" }
+      }
+    },
+    "supports": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "read_terminal",
+          "suggest_commands",
+          "send_commands",
+          "parse_output",
+          "file_transfer",
+          "read_files",
+          "write_files"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "safe_by_default": {
+      "type": "boolean"
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "badge_bg": {
+          "type": "string",
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        },
+        "badge_fg": {
+          "type": "string",
+          "pattern": "^#?[0-9A-Fa-f]{6}$"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

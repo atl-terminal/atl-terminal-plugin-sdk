@@ -1,0 +1,12 @@
+{
+  "safe_actions": [
+    "EDITOR_INSERT_TEXT",
+    "EDITOR_SAVE",
+    "EDITOR_SAVE_EXIT",
+    "EDITOR_EXIT"
+  ],
+  "notes": [
+    "Wait for screen updates after save prompts.",
+    "Avoid repeating editor actions when the screen did not change."
+  ]
+}

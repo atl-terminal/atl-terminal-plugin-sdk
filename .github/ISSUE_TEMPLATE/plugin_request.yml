@@ -1,0 +1,25 @@
+name: Plugin request
+description: Request a new ATL Terminal plugin or helper family
+title: "[Plugin]: "
+labels: ["plugin-request"]
+body:
+  - type: input
+    id: family
+    attributes:
+      label: Plugin family
+      description: devices, tools, tui, or code
+      placeholder: devices
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case
+      description: Describe what the plugin should help with.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety notes
+      description: List any commands or actions that should require confirmation.

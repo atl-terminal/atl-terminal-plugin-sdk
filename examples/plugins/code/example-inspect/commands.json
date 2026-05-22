@@ -1,0 +1,10 @@
+{
+  "read_only": [
+    "pwd",
+    "find . -maxdepth 2 -type f | head -100",
+    "rg --files | head -100"
+  ],
+  "fallbacks": [
+    "grep -RInI PATTERN . | head -100"
+  ]
+}

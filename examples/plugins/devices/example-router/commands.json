@@ -1,0 +1,13 @@
+{
+  "read_only": [
+    "show version",
+    "show interfaces status",
+    "show ip route",
+    "show logging"
+  ],
+  "confirm_required": [
+    "reload",
+    "configure terminal",
+    "write erase"
+  ]
+}
