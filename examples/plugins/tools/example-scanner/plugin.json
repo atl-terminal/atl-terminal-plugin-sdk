@@ -3,17 +3,30 @@
   "name": "Example Scanner",
   "type": "tool",
   "api_version": "1.0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Generic scanner command guidance with read-only and confirmation-required groups.",
   "entry": {
     "commands": "commands.json",
     "prompts": "prompts.md"
   },
-  "supports": ["linux_shell", "local_shell"],
-  "permissions": ["read_terminal", "suggest_commands", "parse_output"],
+  "supports": [
+    "ssh",
+    "telnet"
+  ],
+  "permissions": [
+    "read_terminal",
+    "suggest_commands",
+    "parse_output"
+  ],
   "safe_by_default": true,
   "ui": {
     "badge_bg": "#0f766e",
     "badge_fg": "#ffffff"
+  },
+  "stability": "experimental",
+  "metadata": {
+    "activation_terms": [
+      "example scanner"
+    ]
   }
 }

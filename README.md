@@ -1,44 +1,55 @@
 # ATL Terminal Plugin SDK
 
-Public SDK for building safe, data-first ATL Terminal plugins.
+Build data-first device, tool, TUI, and code helpers for ATL Terminal.
 
-ATL Terminal plugins describe terminal-aware capabilities without running code
-inside the main application. A plugin can add device rules, command catalogs,
-prompt guidance, and UI metadata while remaining easy to validate.
+## Compatibility
 
-## Plugin Families
+SDK version **0.2.0**, manifest API **1.0**.
 
-- `devices` - routers, switches, firewalls, servers, appliances
-- `tools` - scanners, CLIs, cloud tools, network utilities
-- `tui` - interactive terminal apps such as editors and process viewers
-- `code` - code inspection and project analysis helpers
+**Important:** released ATL Terminal v1.0.7 displays plugin manifests and runs
+its built-in helpers, but does not consume community entry-file guidance.
+The new cached guidance integration is implemented in the development app;
+it requires a future installer. Installing a package alone cannot add that
+integration to v1.0.7.
 
-## Quick Start
+Plugins supply reference material for chat, not executable extensions.
+They cannot register new native actions, run Perl/XS, or grant themselves
+command-execution permissions.
 
-Validate the bundled examples:
+## Validate and Test
 
-```bat
-perl tools\validate_plugin.pl examples\plugins\devices\example-router\plugin.json
-perl tools\validate_plugin.pl examples\plugins\tools\example-scanner\plugin.json
-perl tools\validate_plugin.pl examples\plugins\tui\example-editor\plugin.json
-perl tools\validate_plugin.pl examples\plugins\code\example-inspect\plugin.json
+From this repository, with Perl installed:
+
+```sh
+perl tools/validate_plugin.pl examples/plugins/devices/example-router/plugin.json
+perl -MTest::Harness -e 'runtests sort glob(q(t/*.t))'
 ```
 
-Run the test suite:
+Validation reads the entire package: manifest, referenced entry files, file
+sizes, UTF-8, and data shapes. Invalid packages provide no partial guidance.
+The JSON schema checks structure; the Perl validator also checks local files.
 
-```bat
-perl t\validate_examples.t
-```
+## Build a Helper
 
-## Repository Contents
+1. Choose a family: `device`, `tool`, `tui`, or `code`.
+2. Add a manifest and bounded command/guidance files.
+3. Set `metadata.activation_terms` to specific, literal request terms.
+4. Declare the tested transports and a truthful stability level.
+5. Test selection, invalid inputs, actual command behavior, and failure paths.
+6. Submit to the [plugin collection](https://github.com/atl-terminal/atl-terminal-plugins).
 
-- `schema/plugin.schema.json` - plugin manifest schema
-- `docs/` - plugin format, safety, family, and logo rules
-- `examples/plugins/` - minimal example plugins by family
-- `tools/validate_plugin.pl` - local manifest validator
-- `t/` - SDK validation tests
+Examples demonstrate the format, not new host implementations.
+`EDITOR_*` in the generic editor example is illustrative and is not an ATL action.
 
-## Design Rule
+## Reference
 
-Plugins are data-first. Broken or invalid plugins should be disabled by ATL
-Terminal without breaking the application.
+- [Manifest and entry files](docs/PLUGIN_MANIFEST.md)
+- [Runtime contract](docs/RUNTIME.md)
+- [Safety and trust](docs/SAFETY.md)
+- [Families](docs/FAMILIES.md)
+- [Logos](docs/LOGOS.md)
+- [Manifest schema](schema/plugin.schema.json)
+
+`lib/ATL/PluginSDK/Package.pm` and `Context.pm` are the public reference
+validator and selector. The app and collection vendor these exact modules.
+The SDK license applies to these modules, not to ATL Terminal's private core.

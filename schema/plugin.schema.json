@@ -1,51 +1,81 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atl-terminal.github.io/plugin.schema.json",
+  "$id": "https://raw.githubusercontent.com/atl-terminal/atl-terminal-plugin-sdk/main/schema/plugin.schema.json",
   "title": "ATL Terminal Plugin Manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "type", "api_version", "version"],
+  "required": [
+    "id",
+    "name",
+    "type",
+    "api_version",
+    "version"
+  ],
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+      "maxLength": 200
     },
     "name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 200
     },
     "type": {
       "type": "string",
-      "enum": ["device", "tool", "tui", "code"]
+      "enum": [
+        "device",
+        "tool",
+        "tui",
+        "code"
+      ],
+      "maxLength": 200
     },
     "api_version": {
       "type": "string",
-      "const": "1.0"
+      "const": "1.0",
+      "maxLength": 200
     },
     "version": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9_.-]+)?$"
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9_.-]+)?$",
+      "maxLength": 200
     },
     "description": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 2000
     },
     "logo": {
       "type": "string",
-      "pattern": "^[^/\\\\]+\\.(?:bmp|png|jpg|jpeg|gif|txt)$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.(?:bmp|png|jpg|jpeg|gif|txt)$"
     },
     "entry": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "device_rules": { "type": "string" },
-        "commands": { "type": "string" },
-        "prompts": { "type": "string" }
+        "device_rules": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "commands": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "prompts": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        }
       }
     },
     "supports": {
       "type": "array",
-      "items": { "type": "string" },
-      "uniqueItems": true
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "uniqueItems": true,
+      "maxItems": 16
     },
     "permissions": {
       "type": "array",
@@ -59,9 +89,11 @@
           "file_transfer",
           "read_files",
           "write_files"
-        ]
+        ],
+        "maxLength": 80
       },
-      "uniqueItems": true
+      "uniqueItems": true,
+      "maxItems": 16
     },
     "safe_by_default": {
       "type": "boolean"
@@ -81,7 +113,31 @@
       }
     },
     "metadata": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "activation_terms": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "stability": {
+      "type": "string",
+      "enum": [
+        "stable",
+        "beta",
+        "unstable",
+        "experimental"
+      ]
+    },
+    "release_note": {
+      "type": "string",
+      "maxLength": 2000
     }
   }
 }

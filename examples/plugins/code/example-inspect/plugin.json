@@ -3,17 +3,31 @@
   "name": "Example Code Inspect",
   "type": "code",
   "api_version": "1.0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Generic read-only project inspection helper.",
   "entry": {
     "commands": "commands.json",
     "prompts": "prompts.md"
   },
-  "supports": ["ssh", "local_shell"],
-  "permissions": ["read_terminal", "suggest_commands", "parse_output", "read_files"],
+  "supports": [
+    "ssh",
+    "telnet"
+  ],
+  "permissions": [
+    "read_terminal",
+    "suggest_commands",
+    "parse_output",
+    "read_files"
+  ],
   "safe_by_default": true,
   "ui": {
     "badge_bg": "#194469",
     "badge_fg": "#ffffff"
+  },
+  "stability": "experimental",
+  "metadata": {
+    "activation_terms": [
+      "code"
+    ]
   }
 }

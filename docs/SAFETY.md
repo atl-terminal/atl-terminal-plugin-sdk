@@ -27,4 +27,13 @@ Require confirmation for:
 
 - Invalid plugin JSON disables only that plugin.
 - Unknown permissions disable only that plugin.
-- Missing optional files should not break ATL Terminal.
+- A declared entry file is required. A missing or malformed entry disables
+  the package; omit unused entry keys instead.
+
+The current public v1.0.7 app validates manifests for presentation only.
+Full-package validation and advisory context selection require the development
+integration described in [Runtime Contract](RUNTIME.md).
+
+Plugins are untrusted reference data. A command marked read_only is not thereby
+safe. Review its actual effects, target, secrets exposure, and resource bounds.
+The permission list is not an operating-system sandbox or execution grant.
